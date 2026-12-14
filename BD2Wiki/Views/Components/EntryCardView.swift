@@ -9,31 +9,16 @@ struct EntryPortraitCard: View {
                 RoundedRectangle(cornerRadius: 12, style: .continuous)
                     .fill(Color(.secondarySystemGroupedBackground))
 
-                if let iconURL = node.resolvedIconURL {
-                    AsyncImage(url: iconURL) { phase in
-                        switch phase {
-                        case .empty:
-                            ProgressView()
-                                .scaleEffect(0.8)
-                        case .success(let image):
-                            image
-                                .resizable()
-                                .scaledToFill()
-                        case .failure:
-                            Image(systemName: "person.crop.rectangle")
-                                .font(.title2)
-                                .foregroundStyle(.secondary)
-                        @unknown default:
-                            EmptyView()
-                        }
-                    }
-                } else {
-                    Image(systemName: "book.closed")
+                GameKeeRemoteImage(url: node.resolvedIconURL, smartPortraitFit: true) {
+                    ProgressView()
+                        .scaleEffect(0.8)
+                } failure: {
+                    Image(systemName: node.resolvedIconURL == nil ? "book.closed" : "person.crop.rectangle")
                         .font(.title2)
                         .foregroundStyle(.secondary)
                 }
             }
-            .frame(height: 122)
+            .frame(height: 142)
             .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
             .overlay(
                 RoundedRectangle(cornerRadius: 12, style: .continuous)
@@ -58,18 +43,14 @@ struct UpdateArticleRow: View {
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
             if let thumbURL = item.firstThumbURL {
-                AsyncImage(url: thumbURL) { phase in
-                    switch phase {
-                    case .success(let image):
-                        image
-                            .resizable()
-                            .scaledToFill()
-                    default:
-                        ZStack {
-                            Color(.secondarySystemFill)
-                            Image(systemName: "doc.richtext")
-                                .foregroundStyle(.secondary)
-                        }
+                ZStack {
+                    Color(.secondarySystemFill)
+                    GameKeeRemoteImage(url: thumbURL, smartPortraitFit: false) {
+                        ProgressView()
+                            .scaleEffect(0.7)
+                    } failure: {
+                        Image(systemName: "doc.richtext")
+                            .foregroundStyle(.secondary)
                     }
                 }
                 .frame(width: 72, height: 54)
