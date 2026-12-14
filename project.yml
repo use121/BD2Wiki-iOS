@@ -1,0 +1,45 @@
+name: BD2Wiki
+options:
+  bundleIdPrefix: com.bd2wiki
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Manual
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+
+targets:
+  BD2Wiki:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: BD2Wiki
+        excludes:
+          - Info.plist
+    settings:
+      base:
+        INFOPLIST_FILE: BD2Wiki/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.bd2wiki.app
+        PRODUCT_NAME: BD2Wiki
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        SUPPORTS_MACCATALYST: NO
+        GENERATE_INFOPLIST_FILE: NO
+
+schemes:
+  BD2Wiki:
+    build:
+      targets:
+        BD2Wiki: all
+    run:
+      config: Debug
+    archive:
+      config: Release
